@@ -45,7 +45,7 @@
     "SchemaVersion": {
       "type": "parameter",
       "datatype": "choice",
-      "defaultValue": "1.1",
+      "defaultValue": "2.0",
       "description": "The schema version for the intelligence file.",
       "replaces": "$SCHEMAVERSION$",
       "choices": [
@@ -56,6 +56,14 @@
         {
           "choice": "1.1",
           "description": "Schema version 1.1"
+        },
+        {
+          "choice": "1.2",
+          "description": "Schema version 1.2"
+        },
+        {
+          "choice": "2.0",
+          "description": "Schema version 2.0"
         }
       ]
     },
