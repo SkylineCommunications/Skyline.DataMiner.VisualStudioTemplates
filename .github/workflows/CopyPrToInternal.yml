@@ -34,6 +34,7 @@ jobs:
           persist-credentials: false
 
       - name: Prepare PR patch
+        id: patch
         working-directory: source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,6 +55,7 @@ jobs:
             echo "::error::The source PR has no file changes to copy."
             exit 1
           fi
+          echo "merge_base=$merge_base" >> "$GITHUB_OUTPUT"
 
       - name: Check out Internal repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -68,10 +70,13 @@ jobs:
         working-directory: internal
         env:
           PR_NUMBER: ${{ inputs.pr_number }}
+          MERGE_BASE: ${{ steps.patch.outputs.merge_base }}
         run: |
           set -euo pipefail
           branch="sync/pr-${PR_NUMBER}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           git switch -c "$branch"
+          # git apply --3way needs the patch's pre-image blobs, which only exist in the source repository.
+          git fetch --no-tags --no-write-fetch-head "$GITHUB_WORKSPACE/source" "$MERGE_BASE"
           if git apply --reverse --check "$RUNNER_TEMP/pr.patch"; then
             echo "::error::The PR changes are already present in Internal; no PR was created."
             exit 1
