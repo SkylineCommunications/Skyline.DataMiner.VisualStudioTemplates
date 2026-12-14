@@ -27,6 +27,39 @@
       "defaultValue": "false",
       "replaces": "$CREATEPACKAGE$"
     },
+    "SchemaVersion": {
+      "type": "parameter",
+      "datatype": "choice",
+      "defaultValue": "None",
+      "description": "Include Intelligence script tools and select their default schema version, or choose None to omit Intelligence.",
+      "replaces": "$SCHEMAVERSION$",
+      "choices": [
+        {
+          "choice": "None",
+          "description": "Do not include Intelligence"
+        },
+        {
+          "choice": "1.0",
+          "description": "Schema version 1.0"
+        },
+        {
+          "choice": "1.1",
+          "description": "Schema version 1.1"
+        },
+        {
+          "choice": "1.2",
+          "description": "Schema version 1.2"
+        },
+        {
+          "choice": "2.0",
+          "description": "Schema version 2.0"
+        }
+      ]
+    },
+    "IncludeIntelligence": {
+      "type": "computed",
+      "value": "SchemaVersion != None"
+    },
     "IncludeGitHubWorkflow": {
       "type": "parameter",
       "datatype": "choice",
@@ -121,6 +154,14 @@
         "_rels/**",
         "*.nuspec",
         "*.nupkg"
+      ],
+      "modifiers": [
+        {
+          "condition": "(!IncludeIntelligence)",
+          "exclude": [
+            "Intelligence/**"
+          ]
+        }
       ]
     },
     {

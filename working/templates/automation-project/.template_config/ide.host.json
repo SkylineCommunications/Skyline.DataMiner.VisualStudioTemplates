@@ -18,6 +18,13 @@
       "isVisible": true
     },
     {
+      "id": "SchemaVersion",
+      "name": {
+        "text": "Intelligence Schema Version"
+      },
+      "isVisible": true
+    },
+    {
       "id": "IncludeGitHubWorkflow",
       "name": {
           "text": "Add GitHub CI/CD Workflow (Overwrite Existing)"
