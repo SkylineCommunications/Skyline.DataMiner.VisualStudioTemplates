@@ -17,7 +17,7 @@
       "isVisible": true
     },
     {
-      "id": "SchemaVersion",
+      "id": "SchemaVersionOverride",
       "name": {
         "text": "Schema Version"
       },
