@@ -127,6 +127,8 @@ As of version 2.42, DataMiner Integration Studio (DIS) automatically installs th
 2. Run `dotnet new dataminer-automation-project --help` to see the available options.
 3. Run `dotnet new dataminer-automation-project` with the required options along with any other options to create a project from the template.
 
+The Intelligence project template lets you select the default schema version, stored in its `DefaultIntelligenceSchemaVersion` property. For item templates, an explicitly selected version takes precedence; when the project property is unavailable, the templates use `2.0`. The selected version determines the generated frontmatter field names. See the generated project's getting-started guide for the package's minimum DataMiner version.
+
 ## How to contribute
 
 To add additional templates, create a new template and put it under the working/templates folder. For more information about how to create a template, refer to [Custom templates for dotnet new](https://learn.microsoft.com/en-us/dotnet/core/tools/custom-templates).

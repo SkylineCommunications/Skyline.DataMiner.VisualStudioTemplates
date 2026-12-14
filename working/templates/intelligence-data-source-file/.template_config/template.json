@@ -42,12 +42,10 @@
         "toLower": true
       }
     },
-    "SchemaVersion": {
+    "SchemaVersionOverride": {
       "type": "parameter",
       "datatype": "choice",
-      "defaultValue": "2.0",
-      "description": "The schema version for the intelligence file.",
-      "replaces": "$SCHEMAVERSION$",
+      "description": "The schema version for the intelligence file. Defaults to the project's DefaultIntelligenceSchemaVersion or 2.0.",
       "choices": [
         {
           "choice": "1.1",
@@ -62,6 +60,22 @@
           "description": "Schema version 2.0"
         }
       ]
+    },
+    "ProjectDefaultSchemaVersion": {
+      "type": "bind",
+      "dataType": "string",
+      "binding": "msbuild:DefaultIntelligenceSchemaVersion",
+      "defaultValue": "2.0"
+    },
+    "SchemaVersion": {
+      "type": "generated",
+      "generator": "coalesce",
+      "dataType": "string",
+      "replaces": "$SCHEMAVERSION$",
+      "parameters": {
+        "sourceVariableName": "SchemaVersionOverride",
+        "fallbackVariableName": "ProjectDefaultSchemaVersion"
+      }
     },
     "version": {
       "type": "parameter",
