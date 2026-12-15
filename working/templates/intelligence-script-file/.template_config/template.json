@@ -17,7 +17,7 @@
     "SchemaVersionOverride": {
       "type": "parameter",
       "datatype": "choice",
-      "description": "The schema version for the intelligence file. Defaults to the project's DefaultIntelligenceSchemaVersion or 2.0.",
+      "description": "The schema version for the intelligence file. Defaults to the project's DefaultIntelligenceSchemaVersion, a compatible version inferred from its minimum versions, or 2.0.",
       "choices": [
         {
           "choice": "1.1",
@@ -37,23 +37,114 @@
       "type": "bind",
       "dataType": "string",
       "binding": "msbuild:DefaultIntelligenceSchemaVersion",
-      "defaultValue": "2.0"
+      "defaultValue": ""
     },
-    "DefaultSchemaVersion": {
-      "type": "generated",
-      "generator": "constant",
+    "MinimumDataMinerVersion": {
+      "type": "bind",
       "dataType": "string",
+      "binding": "msbuild:MinimumRequiredDmVersion",
+      "defaultValue": ""
+    },
+    "MinimumWebVersion": {
+      "type": "bind",
+      "dataType": "string",
+      "binding": "msbuild:MinimumRequiredDmWebVersion",
+      "defaultValue": ""
+    },
+    "ValidMinimumDataMinerVersion": {
+      "type": "generated",
+      "generator": "regexMatch",
+      "dataType": "bool",
       "parameters": {
-        "value": "2.0"
+        "source": "MinimumDataMinerVersion",
+        "pattern": "^\\s*[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}\\s*-\\s*[0-9]{1,9}\\s*$"
       }
     },
-    "ProjectOrDefaultSchemaVersion": {
+    "DataMinerMajor": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "MinimumDataMinerVersion",
+        "steps": [
+          { "regex": "^\\s*([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\s*-\\s*([0-9]{1,9})\\s*$", "replacement": "$1" },
+          { "regex": "^(?![0-9]{1,9}$).*$", "replacement": "0" }
+        ]
+      }
+    },
+    "DataMinerMinor": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "MinimumDataMinerVersion",
+        "steps": [
+          { "regex": "^\\s*([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\s*-\\s*([0-9]{1,9})\\s*$", "replacement": "$2" },
+          { "regex": "^(?![0-9]{1,9}$).*$", "replacement": "0" }
+        ]
+      }
+    },
+    "DataMinerFeature": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "MinimumDataMinerVersion",
+        "steps": [
+          { "regex": "^\\s*([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\s*-\\s*([0-9]{1,9})\\s*$", "replacement": "$3" },
+          { "regex": "^(?![0-9]{1,9}$).*$", "replacement": "0" }
+        ]
+      }
+    },
+    "DataMinerRevision": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "MinimumDataMinerVersion",
+        "steps": [
+          { "regex": "^\\s*([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\s*-\\s*([0-9]{1,9})\\s*$", "replacement": "$4" },
+          { "regex": "^(?![0-9]{1,9}$).*$", "replacement": "0" }
+        ]
+      }
+    },
+    "DataMinerBuild": {
+      "type": "generated",
+      "generator": "regex",
+      "parameters": {
+        "source": "MinimumDataMinerVersion",
+        "steps": [
+          { "regex": "^\\s*([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\.([0-9]{1,4})\\s*-\\s*([0-9]{1,9})\\s*$", "replacement": "$5" },
+          { "regex": "^(?![0-9]{1,9}$).*$", "replacement": "0" }
+        ]
+      }
+    },
+    "WebSupportsSchema11Only": {
+      "type": "generated",
+      "generator": "regexMatch",
+      "dataType": "bool",
+      "parameters": {
+        "source": "MinimumWebVersion",
+        "pattern": "^\\s*0*10\\.0*7\\.0*1(?:\\s*\\(CU[0-9]+\\))?\\s*$"
+      }
+    },
+    "InferredSchemaVersion": {
+      "type": "generated",
+      "generator": "switch",
+      "dataType": "string",
+      "parameters": {
+        "cases": [
+          {
+            "condition": "ValidMinimumDataMinerVersion && WebSupportsSchema11Only && (DataMinerMajor > 10 || (DataMinerMajor == 10 && (DataMinerMinor > 7 || (DataMinerMinor == 7 && (DataMinerFeature > 1 || (DataMinerFeature == 1 && (DataMinerRevision > 0 || (DataMinerRevision == 0 && DataMinerBuild >= 17959))))))))",
+            "value": "1.1"
+          },
+          { "value": "2.0" }
+        ]
+      }
+    },
+    "ProjectOrInferredSchemaVersion": {
       "type": "generated",
       "generator": "coalesce",
       "dataType": "string",
       "parameters": {
         "sourceVariableName": "ProjectDefaultSchemaVersion",
-        "fallbackVariableName": "DefaultSchemaVersion"
+        "fallbackVariableName": "InferredSchemaVersion"
       }
     },
     "SchemaVersion": {
@@ -63,7 +154,7 @@
       "replaces": "$SCHEMAVERSION$",
       "parameters": {
         "sourceVariableName": "SchemaVersionOverride",
-        "fallbackVariableName": "ProjectOrDefaultSchemaVersion"
+        "fallbackVariableName": "ProjectOrInferredSchemaVersion"
       }
     },
     "SafeScriptToolName": {

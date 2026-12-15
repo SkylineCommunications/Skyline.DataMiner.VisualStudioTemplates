@@ -40,7 +40,7 @@ Use the corresponding project folder for each template:
 
 The schema version selected when creating the project is stored in the `DefaultIntelligenceSchemaVersion` property in the `.csproj` file. New Intelligence files use this version unless you explicitly select another version when creating an item.
 
-If that property is empty or unavailable, the Agent file template first tries to infer a compatible version from the project's minimum DataMiner and web versions. For example, use `10.7.1.0 - 17959` for DataMiner and `10.7.1 (CU0)` for web. If inference is not possible, it uses `2.0`, which may not be compatible with the project's minimum versions. The other item templates use `2.0` when the project property is empty or unavailable.
+If that property is empty or unavailable, the item templates first try to infer a compatible version from the project's minimum DataMiner and web versions. For example, use `10.7.1.0 - 17959` for DataMiner and `10.7.1 (CU0)` for web. If inference is not possible, they use `2.0`, which may not be compatible with the project's minimum versions.
 
 The project requires DataMiner 10.7.1 and DataMiner web 10.7.1 for schema 1.0 and 1.1, or web 10.7.2 for schema 1.2 and 2.0. If you change the default schema version later, update `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
 
