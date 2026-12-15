@@ -3,9 +3,12 @@
         <DataMinerType>Intelligence</DataMinerType>
         <DefaultIntelligenceSchemaVersion>$SCHEMAVERSION$</DefaultIntelligenceSchemaVersion>
         <GenerateDataMinerPackage>$CREATEPACKAGE$</GenerateDataMinerPackage>
-        <MinimumRequiredDmVersion Condition="'$(DefaultIntelligenceSchemaVersion)' == '1.0' Or '$(DefaultIntelligenceSchemaVersion)' == '1.1'">10.7.1.0 - 17959</MinimumRequiredDmVersion>
-        <!-- Replace xxxxx with the DataMiner 10.7.2 release build before creating a package. -->
-        <MinimumRequiredDmVersion Condition="'$(DefaultIntelligenceSchemaVersion)' == '1.2' Or '$(DefaultIntelligenceSchemaVersion)' == '2.0'">10.7.2.0 - xxxxx</MinimumRequiredDmVersion>
+        <MinimumRequiredDmVersion>10.7.1.0 - 17959</MinimumRequiredDmVersion>
+    <!--#if (SchemaVersion == "1.0" || SchemaVersion == "1.1")-->
+        <MinimumRequiredDmWebVersion>10.7.1 (CU0)</MinimumRequiredDmWebVersion>
+    <!--#else-->
+        <MinimumRequiredDmWebVersion>10.7.2 (CU0)</MinimumRequiredDmWebVersion>
+    <!--#endif-->
         <Version>1.0.0</Version>
         <VersionComment>Initial Version</VersionComment>
     <!--#if (CreateDataMinerPackage)-->
