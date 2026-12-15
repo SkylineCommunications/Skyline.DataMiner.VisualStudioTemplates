@@ -16,6 +16,8 @@ Short name: `dataminer-connector-solution`
 
 Template that creates a new Automation script Visual Studio project.
 
+With Intelligence selected, the project references `Skyline.DataMiner.Dev.Automation` 10.7.1; otherwise, it uses 10.4.0.24.
+
 Short name: `dataminer-automation-project`
 
 ### Automation script library project

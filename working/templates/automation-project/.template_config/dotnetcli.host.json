@@ -8,6 +8,9 @@
     "CreateDataMinerPackage": {
       "longName": "create-dataminer-package"
     },
+    "SchemaVersion": {
+      "longName": "schema-version"
+    },
     "IncludeGitHubWorkflow": {
       "longname": "include-github-workflow"
     }
