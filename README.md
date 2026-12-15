@@ -72,7 +72,7 @@ Short name: `dataminer-intelligence-project`
 
 ### Intelligence agent file
 
-Template that creates a new DataMiner Intelligence agent file. If no schema version is selected or configured as a project default, it attempts to infer one from the project's minimum DataMiner and web versions.
+Template that creates a new DataMiner Intelligence agent file.
 
 Short name: `dataminer-intelligence-agent-file`
 
@@ -125,7 +125,7 @@ As of version 2.42, DataMiner Integration Studio (DIS) automatically installs th
 2. Run `dotnet new dataminer-automation-project --help` to see the available options.
 3. Run `dotnet new dataminer-automation-project` with the required options along with any other options to create a project from the template.
 
-The Intelligence project template lets you select the default schema version, stored in its `DefaultIntelligenceSchemaVersion` property. For item templates, an explicitly selected version takes precedence. If the project property is empty or unavailable, the agent file template first attempts to infer a compatible version from the minimum DataMiner and web versions of the restored project; otherwise, the templates use `2.0`. The selected version determines the generated frontmatter field names. See the generated project's getting-started guide for the package's minimum DataMiner version.
+The Intelligence project template lets you select the default schema version, stored in its `DefaultIntelligenceSchemaVersion` property. For item templates, an explicitly selected version takes precedence. If the project property is empty or unavailable, the item templates first attempt to infer a compatible version from the minimum DataMiner and web versions of the restored project; otherwise, they use `2.0`. The selected version determines the generated frontmatter field names. See the generated project's getting-started guide for the package's minimum DataMiner version.
 
 ## How to contribute
 
