@@ -6,7 +6,7 @@ Create a new script tool with the `dataminer-intelligence-script-file` template.
 
 The project's `DefaultIntelligenceSchemaVersion` property determines the default schema version for new Intelligence files. An explicitly selected item schema version takes precedence.
 
-If you change the default schema version later, update the project's `MinimumRequiredDmVersion` as needed.
+If you change the default schema version later, update the project's `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
 
 ## Visual Studio
 
