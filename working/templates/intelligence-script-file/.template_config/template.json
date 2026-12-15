@@ -43,6 +43,23 @@
       "binding": "msbuild:DefaultIntelligenceSchemaVersion",
       "defaultValue": "2.0"
     },
+    "DefaultSchemaVersion": {
+      "type": "generated",
+      "generator": "constant",
+      "dataType": "string",
+      "parameters": {
+        "value": "2.0"
+      }
+    },
+    "ProjectOrDefaultSchemaVersion": {
+      "type": "generated",
+      "generator": "coalesce",
+      "dataType": "string",
+      "parameters": {
+        "sourceVariableName": "ProjectDefaultSchemaVersion",
+        "fallbackVariableName": "DefaultSchemaVersion"
+      }
+    },
     "SchemaVersion": {
       "type": "generated",
       "generator": "coalesce",
@@ -50,7 +67,7 @@
       "replaces": "$SCHEMAVERSION$",
       "parameters": {
         "sourceVariableName": "SchemaVersionOverride",
-        "fallbackVariableName": "ProjectDefaultSchemaVersion"
+        "fallbackVariableName": "ProjectOrDefaultSchemaVersion"
       }
     },
     "SafeScriptToolName": {
