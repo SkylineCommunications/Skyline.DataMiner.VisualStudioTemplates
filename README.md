@@ -18,6 +18,8 @@ Template that creates a new Automation script Visual Studio project.
 
 With Intelligence selected, the project references `Skyline.DataMiner.Dev.Automation` 10.7.1; otherwise, it uses 10.4.0.24.
 
+The optional Intelligence folder supports schema versions 1.1, 1.2, and 2.0.
+
 Short name: `dataminer-automation-project`
 
 ### Automation script library project
