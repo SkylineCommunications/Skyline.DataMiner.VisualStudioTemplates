@@ -4,9 +4,9 @@ Store DataMiner Intelligence script tool definitions for this Automation script 
 
 Create a new script tool with the `dataminer-intelligence-script-file` template. Set its script name to the name of the Automation script.
 
-The project's `DefaultIntelligenceSchemaVersion` property determines the default schema version for new Intelligence files. An explicitly selected item schema version takes precedence.
+The project records schema version `1.1` in its `DefaultIntelligenceSchemaVersion` property. The script file template defaults to `1.1`; you can select another supported version when adding an item.
 
-If you change the default schema version later, update the project's `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
+If you use a different schema version, review the project's `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
 
 ## Visual Studio
 
