@@ -8,6 +8,7 @@
 #   - Data Transformer: Includes a data transformer that enables you to modify data using a GQI data query before making it available to users in low-code apps or dashboards.
 #   - Dashboard: If the Catalog item is a DataMiner dashboard.
 #   - DevTool: If the Catalog item is a DevTool.
+#   - Intelligence: If the Catalog item is a standalone DataMiner Intelligence item.
 #   - Learning & Sample: If the Catalog item is a sample.
 #   - Product Solution: If the Catalog item is a DataMiner Solution that is an out-of-the-box solution for a specific product.
 #   - Scripted Connector: If the Catalog item is a DataMiner scripted connector.
