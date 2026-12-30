@@ -10,7 +10,11 @@
 <!--#if (IncludeIntelligence)-->
 		<DefaultIntelligenceSchemaVersion>$SCHEMAVERSION$</DefaultIntelligenceSchemaVersion>
 		<MinimumRequiredDmVersion>10.7.1.0 - 17959</MinimumRequiredDmVersion>
+<!--#if (SchemaVersion == "1.1")-->
 		<MinimumRequiredDmWebVersion>10.7.1 (CU0)</MinimumRequiredDmWebVersion>
+<!--#else-->
+		<MinimumRequiredDmWebVersion>10.7.2 (CU0)</MinimumRequiredDmWebVersion>
+<!--#endif-->
 <!--#else-->
 		<MinimumRequiredDmVersion>10.4.0.0 - 14003</MinimumRequiredDmVersion>
 <!--#endif-->

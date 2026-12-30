@@ -21,7 +21,7 @@ Select the destination folder for the artifact before opening **Add** > **New It
 
 ### Using the .NET CLI
 
-Run the command from the directory that contains the project's `.csproj` file and pass the destination folder with `--output`. For example, to create an Agent file:
+Run the command from the directory that contains the restored project's `.csproj` file and pass the destination folder with `--output`. If the project context is ambiguous, specify the project with `--project`. For example, to create an Agent file:
 
 ```bash
 cd path/to/your/intelligence-project
@@ -35,6 +35,14 @@ Use the corresponding project folder for each template:
 - `Dom`: `dataminer-intelligence-dom-file`
 - `Scripts`: `dataminer-intelligence-script-file`
 - `Skills`: `dataminer-intelligence-skill-file`
+
+## Schema version
+
+The schema version selected when creating the project is stored in the `DefaultIntelligenceSchemaVersion` property in the `.csproj` file. New Intelligence files use this version unless you explicitly select another version when creating an item.
+
+If that property is empty or unavailable, the item templates first try to infer a compatible version from the project's minimum DataMiner and web versions. For example, use `10.7.1.0 - 17959` for DataMiner and `10.7.1 (CU0)` for web. If inference is not possible, they use `2.0`, which may not be compatible with the project's minimum versions.
+
+The project requires DataMiner 10.7.1 and DataMiner web 10.7.1 for schema 1.0 and 1.1, or web 10.7.2 for schema 1.2 and 2.0. If you change the default schema version later, update `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
 
 ## Building and deploying
 

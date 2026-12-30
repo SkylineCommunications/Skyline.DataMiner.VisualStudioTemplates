@@ -4,9 +4,11 @@ Store DataMiner Intelligence script tool definitions for this Automation script 
 
 Create a new script tool with the `dataminer-intelligence-script-file` template. Set its script name to the name of the Automation script.
 
-The project records schema version `1.1` in its `DefaultIntelligenceSchemaVersion` property. The script file template currently supports schema version `1.1`.
+The project records the selected schema version in its `DefaultIntelligenceSchemaVersion` property. New Intelligence files use that version unless you explicitly select another version when creating an item.
 
-If you use a different schema version, review the project's `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
+If that property is empty or unavailable, the item templates try to infer a compatible version from the project's minimum DataMiner and web versions. If inference is not possible, they use `2.0`, which may not be compatible with the project's minimum versions.
+
+Schema 1.1 requires DataMiner 10.7.1 and web 10.7.1; schema 1.2 and 2.0 require DataMiner 10.7.1 and web 10.7.2. If you change the default schema version later, update the project's `MinimumRequiredDmVersion` and `MinimumRequiredDmWebVersion` as needed.
 
 ## Visual Studio
 
