@@ -18,6 +18,8 @@ Template that creates a new Automation script Visual Studio project.
 
 With Intelligence selected, the project references `Skyline.DataMiner.Dev.Automation` 10.7.1; otherwise, it uses 10.4.0.24.
 
+The optional Intelligence folder supports schema versions 1.1, 1.2, and 2.0.
+
 Short name: `dataminer-automation-project`
 
 ### Automation script library project
@@ -98,7 +100,7 @@ Short name: `dataminer-intelligence-script-file`
 
 ### Intelligence skill file
 
-Template that creates a new DataMiner Intelligence skill file.
+Template that creates a new DataMiner Intelligence skill folder containing a `SKILL.md` file. Additional text-based resource files can be added to the same folder.
 
 Short name: `dataminer-intelligence-skill-file`
 
@@ -126,6 +128,8 @@ As of version 2.42, DataMiner Integration Studio (DIS) automatically installs th
 1. Choose a project template i.e. `dataminer-automation-project`.
 2. Run `dotnet new dataminer-automation-project --help` to see the available options.
 3. Run `dotnet new dataminer-automation-project` with the required options along with any other options to create a project from the template.
+
+The Intelligence project template lets you select the default schema version, stored in its `DefaultIntelligenceSchemaVersion` property. For item templates, an explicitly selected version takes precedence. If the project property is empty or unavailable, the item templates first attempt to infer a compatible version from the minimum DataMiner and web versions of the restored project; otherwise, they use `2.0`. The selected version determines the generated frontmatter field names. See the generated project's getting-started guide for the package's minimum DataMiner version.
 
 ## How to contribute
 
