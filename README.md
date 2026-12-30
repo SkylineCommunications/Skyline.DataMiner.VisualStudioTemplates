@@ -100,7 +100,7 @@ Short name: `dataminer-intelligence-script-file`
 
 ### Intelligence skill file
 
-Template that creates a new DataMiner Intelligence skill file.
+Template that creates a new DataMiner Intelligence skill folder containing a `SKILL.md` file. Additional text-based resource files can be added to the same folder.
 
 Short name: `dataminer-intelligence-skill-file`
 

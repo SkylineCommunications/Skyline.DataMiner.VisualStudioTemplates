@@ -17,7 +17,7 @@ Select the destination folder for the artifact before opening **Add** > **New It
 - `AdHoc` for Data Source files
 - `Dom` for DOM files
 - `Scripts` for Script files
-- `Skills` for Skill files
+- `Skills` for Skill files (each skill is created in its own `<skill-name>/SKILL.md` folder)
 
 ### Using the .NET CLI
 

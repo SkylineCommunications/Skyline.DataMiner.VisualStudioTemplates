@@ -165,7 +165,31 @@
         "source": "name",
         "steps": [
           {
+            "regex": "(?i)\\.md$",
+            "replacement": ""
+          },
+          {
+            "regex": "[\\s_.]+",
+            "replacement": "-"
+          },
+          {
             "regex": "[^a-zA-Z0-9-]+",
+            "replacement": ""
+          },
+          {
+            "regex": "-{2,}",
+            "replacement": "-"
+          },
+          {
+            "regex": "^-+|-+$",
+            "replacement": ""
+          },
+          {
+            "regex": "^(.{64}).+$",
+            "replacement": "$1"
+          },
+          {
+            "regex": "-+$",
             "replacement": ""
           },
           {
@@ -180,6 +204,7 @@
       "generator": "casing",
       "dataType": "string",
       "replaces": "$SKILLNAME$",
+      "fileRename": "SKILLFOLDER",
       "parameters": {
         "source": "SafeSkillName",
         "toLower": true
@@ -219,7 +244,7 @@
       "datatype": "string",
       "defaultValue": "",
       "replaces": "$DESCRIPTION$",
-      "description": "A required description for the skill."
+      "description": "A required description (max. 1024 characters) that states when the skill should be used, e.g. 'Use whenever ...'."
     }
   },
   "sources": [
